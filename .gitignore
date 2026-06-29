@@ -1,3 +1,7 @@
+.states
+*.py[cod]
+*.db
+.web
 # Reflex venv / build
 .web/
 .venv/

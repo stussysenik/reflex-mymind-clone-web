@@ -1,0 +1,37 @@
+/* Reveal card hover actions only when the card is hovered. */
+.mm-card .mm-actions {
+  opacity: 0;
+}
+.mm-card:hover .mm-actions {
+  opacity: 1;
+}
+
+/* Spinner for loaders / enrichment chip. */
+@keyframes mm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.mm-spin {
+  animation: mm-spin 0.9s linear infinite;
+}
+
+/* Calm base. */
+html,
+body {
+  margin: 0;
+  background: #f4f1ea;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #fbeeb0;
+}
+
+/* Touch targets stay comfortable on mobile. */
+@media (hover: none) {
+  .mm-card .mm-actions {
+    opacity: 1;
+  }
+}
