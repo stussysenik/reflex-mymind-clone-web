@@ -1,0 +1,49 @@
+schema: spec-driven
+
+context: |
+  Project: reflex-mymind-clone-web — a mymind.com clone built in PURE Python/Reflex
+  (https://reflex.dev). It is a FRONTEND-ONLY app: the single source of truth is the
+  separate `mymind-api` (Elysia + SurrealDB), running locally at http://localhost:3001.
+  This app writes ZERO database/query logic — it is a thin client over the API's REST
+  surface (auto OpenAPI at /openapi/json).
+
+  API contract (Bearer Surreal-JWT on every /v1 route except auth):
+  - POST /v1/auth/signup, POST /v1/auth/signin  {email,password} -> {token}
+  - GET /v1/cards/  (?view=active|archived|deleted &type &tag &limit &offset) -> {cards,total}
+  - POST /v1/cards/  {type,url?,title?,content?,image_url?,metadata?}
+  - GET /v1/cards/{id}, PATCH /v1/cards/{id} {title?,content?,tags?}, DELETE /v1/cards/{id}
+  - POST /v1/cards/{id}/archive, POST /v1/cards/{id}/restore
+  - GET /v1/search?q=, GET /v1/graph
+  Card.type in {article,image,note,product,book,video,social,movie,audio}. Fresh cards
+  return enrichment_status="pending"; title/tags/image_url are filled async by the API's
+  background enrichment — the UI polls GET /v1/cards/{id} until enrichment settles.
+
+  Locked decisions (from grilling):
+  - Full clone in this one change (board, capture, enrichment polling, search,
+    command-bar, archive/restore/delete + views, graph, auth).
+  - Design parity: mirror /Desktop/mymind-clone-web (Next) and
+    /Desktop/redwood-mymind-clone-web (Redwood, most mature).
+  - Auth: JWT in rx.LocalStorage + on_load route guard.
+  - Masonry: CSS column-count, pure Reflex (no React wrapping).
+  - PURE Reflex everywhere — push the framework as far as it goes.
+  - Conventional commits + semantic-release; CI on GitHub Actions; deploy target is
+    free/low-usage (local-first; Reflex Cloud free tier eventual). Python 3.12 + uv.
+
+# Project context (optional)
+# This is shown to AI when creating artifacts.
+# Add your tech stack, conventions, style guides, domain knowledge, etc.
+# Example:
+#   context: |
+#     Tech stack: TypeScript, React, Node.js
+#     We use conventional commits
+#     Domain: e-commerce platform
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours

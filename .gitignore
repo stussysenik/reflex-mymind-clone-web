@@ -1,0 +1,10 @@
+# Reflex venv / build
+.web/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.local
+reflex.db
+assets/external/
+node_modules/
