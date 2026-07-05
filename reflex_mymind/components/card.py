@@ -1,27 +1,34 @@
-"""The board card — render one :class:`Card`, with inline edit and hover actions."""
+"""The board card — render one :class:`Card`, monochrome and clickable.
+
+The card body opens the media inspector on click; inline actions and tag filters
+stop propagation so they never trigger the inspector.
+"""
 
 from __future__ import annotations
+
+from typing import TYPE_CHECKING
 
 import reflex as rx
 
 from .. import theme
-from ..api import Card
 from ..state import BoardState
-from .atoms import icon_button, type_color, type_icon, type_label
+from .atoms import icon_button, type_label
+
+if TYPE_CHECKING:
+    # Type-only reference to the data model — erased at runtime, so the view keeps
+    # zero runtime dependency on the api layer (annotations are strings here).
+    from ..api import Card
 
 
 def _status_chip(card: Card) -> rx.Component:
     return rx.cond(
         card.is_pending,
         rx.hstack(
-            rx.icon("loader", size=12, class_name="mm-spin"),
-            rx.text("enriching", font_size="11px"),
+            rx.icon("loader", size=11, class_name="mm-spin"),
+            rx.text("enriching", style=theme.LABEL_STYLE),
             spacing="1",
             align="center",
             color=theme.INK_FAINT,
-            background=theme.SURFACE_ALT,
-            padding="3px 8px",
-            border_radius="999px",
         ),
         rx.fragment(),
     )
@@ -34,21 +41,21 @@ def _tag_pills(card: Card) -> rx.Component:
             rx.foreach(
                 card.tags,
                 lambda t: rx.text(
-                    "#" + t,
-                    on_click=BoardState.filter_by_tag(t),
-                    font_size="11px",
-                    color=theme.INK_SOFT,
-                    background=theme.SURFACE_ALT,
-                    padding="2px 8px",
-                    border_radius="999px",
+                    t,
+                    on_click=BoardState.filter_by_tag(t).stop_propagation,
+                    font_family=theme.MONO,
+                    font_size=theme.TEXT_META,
+                    color=theme.INK_FAINT,
                     cursor="pointer",
                     white_space="nowrap",
-                    _hover={"color": theme.INK, "background": theme.ACCENT_SOFT},
+                    _hover={"color": theme.INK},
+                    _before={"content": '"#"', "color": theme.BORDER_STRONG},
                 ),
             ),
             wrap="wrap",
-            spacing="1",
-            margin_top="10px",
+            spacing="3",
+            margin_top="12px",
+            class_name="mm-reveal",
         ),
         rx.fragment(),
     )
@@ -56,23 +63,22 @@ def _tag_pills(card: Card) -> rx.Component:
 
 def _actions(card: Card) -> rx.Component:
     return rx.hstack(
-        icon_button("pencil", BoardState.start_edit(card.id), "Edit"),
+        icon_button("pencil", BoardState.start_edit(card.id).stop_propagation, "Edit"),
         rx.cond(
             BoardState.view == "active",
-            icon_button("archive", BoardState.archive(card.id), "Archive"),
-            icon_button("archive-restore", BoardState.restore(card.id), "Restore"),
+            icon_button("archive", BoardState.archive(card.id).stop_propagation, "Archive"),
+            icon_button("archive-restore", BoardState.restore(card.id).stop_propagation, "Restore"),
         ),
-        icon_button("trash-2", BoardState.delete(card.id), "Delete", color="#d05a5a"),
+        icon_button("trash-2", BoardState.delete(card.id).stop_propagation, "Delete"),
         class_name="mm-actions",
-        spacing="1",
+        spacing="0",
         position="absolute",
-        top="10px",
-        right="10px",
+        top="8px",
+        right="8px",
         background=theme.SURFACE,
         border=f"1px solid {theme.BORDER}",
-        border_radius="11px",
+        border_radius=theme.RADIUS_SM,
         padding="2px",
-        box_shadow=theme.SHADOW,
         opacity="0",
         transition="opacity 0.16s ease",
     )
@@ -82,9 +88,10 @@ def _edit_form(card: Card) -> rx.Component:
     field = {
         "background": theme.SURFACE_ALT,
         "border": f"1px solid {theme.BORDER}",
-        "border_radius": "8px",
+        "border_radius": theme.RADIUS_SM,
         "padding": "8px 10px",
-        "font_size": "14px",
+        "font_family": theme.MONO,
+        "font_size": theme.TEXT_SM,
         "color": theme.INK,
         "width": "100%",
         "outline": "none",
@@ -135,50 +142,39 @@ def _edit_form(card: Card) -> rx.Component:
 
 def _display(card: Card) -> rx.Component:
     return rx.box(
-        rx.hstack(
-            rx.box(
-                type_icon(card.type, size=14, color=type_color(card.type)),
-                background=rx.color_mode_cond("#fff", theme.SURFACE_ALT),
-                border=f"1px solid {theme.BORDER}",
-                border_radius="8px",
-                padding="6px",
-                display="flex",
-            ),
-            rx.text(
-                type_label(card.type),
-                font_size="11px",
-                font_weight="600",
-                letter_spacing="0.04em",
-                text_transform="uppercase",
-                color=theme.INK_FAINT,
-            ),
-            rx.spacer(),
-            _status_chip(card),
-            align="center",
-            width="100%",
-            spacing="2",
-            margin_bottom="10px",
-        ),
         rx.cond(
             card.image_url != "",
             rx.image(
                 src=card.image_url,
-                width="100%",
-                border_radius=theme.RADIUS_SM,
-                margin_bottom="10px",
+                width="calc(100% + 32px)",
+                margin="-16px -16px 12px -16px",
+                border_top_left_radius="inherit",
+                border_top_right_radius="inherit",
+                border_bottom_left_radius="0px",
+                border_bottom_right_radius="0px",
                 loading="lazy",
+                class_name="mm-reveal",
             ),
-            rx.fragment(),
+            rx.hstack(
+                rx.text(type_label(card.type), style=theme.LABEL_STYLE, color=theme.INK_FAINT),
+                rx.spacer(),
+                _status_chip(card),
+                align="center",
+                width="100%",
+                spacing="2",
+                margin_bottom="10px",
+            ),
         ),
         rx.cond(
             card.title != "",
             rx.text(
                 card.title,
-                font_size="16px",
-                font_weight="600",
+                font_size=theme.TEXT_BODY,
+                font_weight=theme.WEIGHT_SEMI,
                 color=theme.INK,
-                line_height="1.35",
+                line_height="1.45",
                 margin_bottom="4px",
+                class_name="mm-reveal",
             ),
             rx.fragment(),
         ),
@@ -186,9 +182,9 @@ def _display(card: Card) -> rx.Component:
             card.content != "",
             rx.text(
                 card.content,
-                font_size="14px",
+                font_size=theme.TEXT_SM,
                 color=theme.INK_SOFT,
-                line_height="1.5",
+                line_height="1.6",
                 style={
                     "display": "-webkit-box",
                     "WebkitLineClamp": "6",
@@ -200,22 +196,36 @@ def _display(card: Card) -> rx.Component:
         ),
         rx.cond(
             card.url != "",
-            rx.link(
-                rx.hstack(
-                    rx.icon("link", size=12),
-                    rx.text(card.url, font_size="12px", style={"wordBreak": "break-all"}),
-                    spacing="1",
-                    align="center",
+            rx.hstack(
+                rx.cond(
+                    card.favicon != "",
+                    rx.image(
+                        src=card.favicon,
+                        width="12px",
+                        height="12px",
+                        style={"objectFit": "contain", "flexShrink": 0},
+                    ),
+                    rx.fragment(),
                 ),
-                href=card.url,
-                is_external=True,
-                color=theme.INK_FAINT,
+                rx.text(
+                    card.domain,
+                    font_family=theme.MONO,
+                    font_size=theme.TEXT_META,
+                    color=theme.INK_FAINT,
+                    overflow="hidden",
+                    text_overflow="ellipsis",
+                    white_space="nowrap",
+                ),
+                align="center",
+                spacing="2",
                 margin_top="8px",
-                _hover={"color": type_color(card.type)},
+                class_name="mm-reveal",
             ),
             rx.fragment(),
         ),
         _tag_pills(card),
+        on_click=BoardState.open_inspect(card.id),
+        cursor="pointer",
     )
 
 
@@ -223,19 +233,15 @@ def card_view(card: Card) -> rx.Component:
     return rx.box(
         rx.cond(BoardState.editing_id == card.id, _edit_form(card), _display(card)),
         _actions(card),
-        class_name="mm-card",
+        class_name=rx.cond(card.is_pending, "mm-card mm-pending", "mm-card"),
         position="relative",
         background=theme.SURFACE,
         border=f"1px solid {theme.BORDER}",
         border_radius=theme.RADIUS,
         padding="16px",
-        margin_bottom="16px",
-        box_shadow=theme.SHADOW,
+        overflow="hidden",
+        margin_bottom="14px",
         style={"breakInside": "avoid", "WebkitColumnBreakInside": "avoid"},
-        transition="transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease",
-        _hover={
-            "transform": "translateY(-2px)",
-            "box_shadow": theme.SHADOW_HOVER,
-            "border_color": theme.BORDER_STRONG,
-        },
+        transition="border-color 0.16s ease, box-shadow 0.16s ease",
+        _hover={"box_shadow": theme.SHADOW_HOVER, "border_color": theme.BORDER_STRONG},
     )

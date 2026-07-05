@@ -26,8 +26,17 @@ context: |
   - Auth: JWT in rx.LocalStorage + on_load route guard.
   - Masonry: CSS column-count, pure Reflex (no React wrapping).
   - PURE Reflex everywhere — push the framework as far as it goes.
-  - Conventional commits + semantic-release; CI on GitHub Actions; deploy target is
-    free/low-usage (local-first; Reflex Cloud free tier eventual). Python 3.12 + uv.
+  - Conventional commits + semantic-release; Python 3.12 + uv.
+  - Structure: state lives in a `state/` package (one module per domain), the three
+    layers are enforced by an import-rule unit test, and pure transforms are extracted
+    as importable helpers.
+  - Tests: offline pytest+respx unit suite is a CI gate (ruff → format → pytest →
+    reflex export); the Playwright E2E golden journey (`scripts/e2e.sh`) is a local
+    pre-deploy gate against the live stack, not in CI.
+  - Deploy: SELF-HOSTED as a third service on the Coolify/Hetzner box beside mymind-api
+    + SurrealDB (supersedes the earlier "Reflex Cloud" idea). One container (exported
+    frontend + backend on one port via Caddy); in prod API_BASE=http://api:3001 over
+    the private network, only the Reflex HTTPS/WSS endpoint is public.
 
 # Project context (optional)
 # This is shown to AI when creating artifacts.

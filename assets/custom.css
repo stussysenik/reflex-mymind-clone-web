@@ -16,17 +16,77 @@
   animation: mm-spin 0.9s linear infinite;
 }
 
-/* Calm base. */
+/* Card entrance — a quiet fade-up on mount. Plays once per card, so a freshly
+   captured card arrives gracefully and the initial board load becomes a soft
+   cascade. Transform + opacity only (compositor-friendly). */
+@keyframes mm-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.mm-card {
+  animation: mm-card-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Enrichment reveal — title, image, and tags fade in as the model fills them in,
+   so the card visibly "materialises" the moment enrichment lands. */
+@keyframes mm-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.mm-reveal {
+  animation: mm-reveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Pending state — a breathing hairline while the card is being enriched. The
+   border alone pulses; the whole card stays still and legible. */
+@keyframes mm-pending {
+  0%,
+  100% {
+    border-color: #e6e6e1;
+  }
+  50% {
+    border-color: #cfcfc7;
+  }
+}
+.mm-pending {
+  animation: mm-pending 1.8s ease-in-out infinite;
+}
+
+/* Respect users who ask for less motion — collapse to a plain fade, no travel. */
+@media (prefers-reduced-motion: reduce) {
+  .mm-card,
+  .mm-reveal {
+    animation-duration: 0.01ms;
+    transform: none;
+  }
+  .mm-pending {
+    animation: none;
+  }
+}
+
+/* iA-style ink-on-paper base. */
 html,
 body {
   margin: 0;
-  background: #f4f1ea;
+  background: #fbfbf9;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: #fbeeb0;
+  background: #ececE8;
 }
 
 /* Touch targets stay comfortable on mobile. */

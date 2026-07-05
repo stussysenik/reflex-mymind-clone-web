@@ -1,0 +1,19 @@
+# Caddy fronts the whole app on one port ({$PORT}, default 8080):
+#   - backend routes (Reflex's socket.io event stream, ping, uploads) are proxied
+#     to the Reflex backend on :8000
+#   - everything else is the exported static frontend under /srv
+# TLS is terminated upstream by Coolify, so Caddy speaks plain HTTP here.
+:{$PORT}
+
+encode gzip
+
+@backend_routes path /_event/* /ping /_upload /_upload/*
+handle @backend_routes {
+	reverse_proxy localhost:8000
+}
+
+root * /srv
+route {
+	try_files {path} {path}/ /404.html
+	file_server
+}

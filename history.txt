@@ -1,0 +1,2 @@
+#V2
+SELECT count() FROM card GROUP ALL; SELECT count() FROM user GROUP ALL; SELECT count() FROM tag GROUP ALL;

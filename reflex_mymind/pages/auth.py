@@ -10,12 +10,16 @@ from ..state import AuthState
 _FIELD = {
     "background": theme.SURFACE,
     "border": f"1px solid {theme.BORDER}",
-    "border_radius": "10px",
-    "padding": "12px 14px",
-    "font_size": "15px",
+    "border_radius": theme.RADIUS,
+    "padding": "0 14px",
+    "height": "46px",
+    "font_family": theme.MONO,
+    "font_size": theme.TEXT_SM,
+    "line_height": "1.5",
     "color": theme.INK,
     "width": "100%",
     "outline": "none",
+    "box_sizing": "border-box",
 }
 
 
@@ -25,16 +29,26 @@ def _auth_form(
     return rx.center(
         rx.vstack(
             rx.hstack(
-                rx.box(width="26px", height="26px", border_radius="8px", background=theme.ACCENT),
-                rx.text("mind", font_size="22px", font_weight="700", letter_spacing="-0.02em"),
+                rx.box(
+                    width="26px",
+                    height="26px",
+                    border_radius=theme.RADIUS_SM,
+                    background=theme.ACCENT,
+                ),
+                rx.text(
+                    "mind",
+                    font_size=theme.TEXT_XL,
+                    font_weight=theme.WEIGHT_BOLD,
+                    letter_spacing="-0.02em",
+                ),
                 spacing="2",
                 align="center",
                 margin_bottom="8px",
             ),
-            rx.text(title, font_size="24px", font_weight="600", color=theme.INK),
+            rx.text(title, font_size=theme.TEXT_XL, font_weight=theme.WEIGHT_SEMI, color=theme.INK),
             rx.text(
                 "Your private place to keep everything.",
-                font_size="14px",
+                font_size=theme.TEXT_SM,
                 color=theme.INK_SOFT,
                 margin_bottom="20px",
             ),
@@ -55,7 +69,7 @@ def _auth_form(
             ),
             rx.cond(
                 AuthState.error != "",
-                rx.text(AuthState.error, color="#c0564f", font_size="13px", width="100%"),
+                rx.text(AuthState.error, color=theme.DANGER, font_size=theme.TEXT_SM, width="100%"),
                 rx.fragment(),
             ),
             rx.button(
@@ -70,15 +84,19 @@ def _auth_form(
                 color=theme.SURFACE,
                 width="100%",
                 height="44px",
-                border_radius="10px",
-                font_size="15px",
-                font_weight="500",
+                border_radius=theme.RADIUS,
+                font_size=theme.TEXT_BODY,
+                font_weight=theme.WEIGHT_MEDIUM,
                 margin_top="4px",
             ),
             rx.hstack(
-                rx.text(alt_text, font_size="13px", color=theme.INK_SOFT),
+                rx.text(alt_text, font_size=theme.TEXT_SM, color=theme.INK_SOFT),
                 rx.link(
-                    alt_link, href=alt_route, font_size="13px", color=theme.INK, font_weight="500"
+                    alt_link,
+                    href=alt_route,
+                    font_size=theme.TEXT_SM,
+                    color=theme.INK,
+                    font_weight=theme.WEIGHT_MEDIUM,
                 ),
                 spacing="1",
                 margin_top="8px",
@@ -88,7 +106,7 @@ def _auth_form(
             max_width="380px",
             background=theme.SURFACE_ALT,
             border=f"1px solid {theme.BORDER}",
-            border_radius="18px",
+            border_radius=theme.RADIUS,
             padding="36px 32px",
             box_shadow=theme.SHADOW,
         ),

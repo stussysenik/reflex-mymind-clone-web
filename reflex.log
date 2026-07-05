@@ -1,0 +1,2208 @@
+Warning: `reflex_base.plugins.sitemap.SitemapPlugin` plugin is enabled by 
+default, but not explicitly added to the config. If you want to use it, please 
+add it to the `plugins` list in your config inside of `rxconfig.py`. To disable 
+this plugin, add `SitemapPlugin` to the `disable_plugins` list.
+Warning: `reflex_base.plugins.sitemap.SitemapPlugin` plugin is enabled by 
+default, but not explicitly added to the config. If you want to use it, please 
+add it to the `plugins` list in your config inside of `rxconfig.py`. To disable 
+this plugin, add `SitemapPlugin` to the `disable_plugins` list.
+───────────────────────────── Starting Reflex App ──────────────────────────────
+Warning: `reflex_base.plugins.sitemap.SitemapPlugin` plugin is enabled by 
+default, but not explicitly added to the config. If you want to use it, please 
+add it to the `plugins` list in your config inside of `rxconfig.py`. To disable 
+this plugin, add `SitemapPlugin` to the `disable_plugins` list.
+DeprecationWarning: Implicit Radix Themes enablement has been deprecated in 
+version 0.9.0. a Radix Themes component was detected, which enables the full 
+Radix CSS bundle. Configure `rx.plugins.RadixThemesPlugin()` in `rxconfig.py` to
+make this explicit, or remove Radix components to avoid loading the stylesheet. 
+It will be completely removed in 1.0. 
+(.venv/lib/python3.12/site-packages/reflex_components_radix/plugin.py:72)
+Compiling: ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 24/23 0:00:00
+Creating Production Build:  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 4/4 0:00:02
+───────────────────────────────── App Running ──────────────────────────────────
+App running at: http://0.0.0.0:3000/
+Warning: `reflex_base.plugins.sitemap.SitemapPlugin` plugin is enabled by 
+default, but not explicitly added to the config. If you want to use it, please 
+add it to the `plugins` list in your config inside of `rxconfig.py`. To disable 
+this plugin, add `SitemapPlugin` to the `disable_plugins` list.
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[ERROR] Application callable raised an exception
+Traceback (most recent call last):
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/granian/_futures.py", line 15, in future_watcher
+    await inner(watcher.scope, watcher.proto)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/reflex/app.py", line 675, in context_middleware
+    await app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 680, in app
+    await route.handle(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/routing.py", line 448, in handle
+    await self.app(scope, receive, send)
+  File "/Users/s3nik/Desktop/reflex-mymind-clone-web/.venv/lib/python3.12/site-packages/starlette/staticfiles.py", line 91, in __call__
+    assert scope["type"] == "http"
+AssertionError: 
+[Reflex Frontend Exception]
+ Error:  No module update found for route routes/_index
+Error:  No module update found for route routes/_index
+    at http://localhost:3010/@id/__x00__virtual:react-router/hmr-runtime:553:11
+
+[Reflex Frontend Exception]
+ Error:  No module update found for route routes/_index
+Error:  No module update found for route routes/_index
+    at http://localhost:3010/@id/__x00__virtual:react-router/hmr-runtime:553:11
+
+[Reflex Frontend Exception]
+ Error:  No module update found for route routes/_index
+Error:  No module update found for route routes/_index
+    at http://localhost:3010/@id/__x00__virtual:react-router/hmr-runtime:553:11
+
+[Reflex Frontend Exception]
+ Error:  No module update found for route routes/._index
+Error:  No module update found for route routes/._index
+    at http://localhost:3010/@id/__x00__virtual:react-router/hmr-runtime:553:11
+
+[Reflex Frontend Exception]
+ Error:  No module update found for route routes/._index
+Error:  No module update found for route routes/._index
+    at http://localhost:3010/@id/__x00__virtual:react-router/hmr-runtime:553:11
+
+[Reflex Frontend Exception]
+ Error:  No module update found for route routes/._index
+Error:  No module update found for route routes/._index
+    at http://localhost:3010/@id/__x00__virtual:react-router/hmr-runtime:553:11
+
+[Reflex Frontend Exception]
+ Error:  No module update found for route routes/._index
+Error:  No module update found for route routes/._index
+    at http://localhost:3010/@id/__x00__virtual:react-router/hmr-runtime:553:11
+
+[Reflex Frontend Exception]
+ Error:  No module update found for route routes/._index
+Error:  No module update found for route routes/._index
+    at http://localhost:3010/@id/__x00__virtual:react-router/hmr-runtime:553:11
+
+[Reflex Frontend Exception]
+ Error:  No module update found for route routes/._index
+Error:  No module update found for route routes/._index
+    at http://localhost:3010/@id/__x00__virtual:react-router/hmr-runtime:553:11
+
+[Reflex Frontend Exception]
+ Error:  No module update found for route routes/._index
+Error:  No module update found for route routes/._index
+    at http://localhost:3010/@id/__x00__virtual:react-router/hmr-runtime:553:11
+
+[Reflex Frontend Exception]
+ Error:  No module update found for route routes/._index
+Error:  No module update found for route routes/._index
+    at http://localhost:3010/@id/__x00__virtual:react-router/hmr-runtime:553:11
+
+[Reflex Frontend Exception]
+ Error:  No module update found for route routes/._index
+Error:  No module update found for route routes/._index
+    at http://localhost:3010/@id/__x00__virtual:react-router/hmr-runtime:553:11
+
+[Reflex Frontend Exception]
+ Error:  No module update found for route routes/._index
+Error:  No module update found for route routes/._index
+    at http://localhost:3010/@id/__x00__virtual:react-router/hmr-runtime:553:11
+
+[03:52:47] Reflex app stopped.                                    console.py:231

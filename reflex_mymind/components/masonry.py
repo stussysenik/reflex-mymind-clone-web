@@ -2,11 +2,16 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 import reflex as rx
 
 from .. import theme
-from ..api import Card
 from .card import card_view
+
+if TYPE_CHECKING:
+    # Type-only reference to the data model — erased at runtime (see card.py).
+    from ..api import Card
 
 
 def masonry(cards: rx.Var[list[Card]]) -> rx.Component:
@@ -23,8 +28,10 @@ def masonry(cards: rx.Var[list[Card]]) -> rx.Component:
 def empty_state(icon: str, title: str, hint: str) -> rx.Component:
     return rx.vstack(
         rx.icon(icon, size=40, color=theme.INK_FAINT, stroke_width=1.4),
-        rx.text(title, font_size="17px", font_weight="600", color=theme.INK_SOFT),
-        rx.text(hint, font_size="14px", color=theme.INK_FAINT),
+        rx.text(
+            title, font_size=theme.TEXT_LG, font_weight=theme.WEIGHT_SEMI, color=theme.INK_SOFT
+        ),
+        rx.text(hint, font_size=theme.TEXT_SM, color=theme.INK_FAINT),
         spacing="2",
         align="center",
         padding_y="80px",

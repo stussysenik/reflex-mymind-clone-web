@@ -8,13 +8,29 @@ from .. import theme
 from .command_bar import command_palette
 from .nav import nav
 
-# Global ⌘K / Ctrl+K → click the nav search button (no backend round-trip needed).
+# Global keys (no backend round-trip): ⌘K/Ctrl+K → open search; while the media
+# inspector dialog is open, ←/→ step through cards via its hidden nav buttons.
+# Also the broken-image net: React drops string `onerror` attributes, so failed
+# card/tile/favicon images are hidden by one delegated capture-phase listener
+# (error events don't bubble, but they DO capture).
 _HOTKEY = """
+document.addEventListener('error', function(e) {
+  var t = e.target;
+  if (t && t.tagName === 'IMG' && t.closest('.mm-card, [data-canvas-id], [role="dialog"]')) {
+    t.style.display = 'none';
+  }
+}, true);
 document.addEventListener('keydown', function(e) {
   if ((e.metaKey || e.ctrlKey) && e.key && e.key.toLowerCase() === 'k') {
     e.preventDefault();
     var b = document.getElementById('mm-search-btn');
     if (b) b.click();
+    return;
+  }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    if (!document.querySelector('[role="dialog"][data-state="open"]')) return;
+    var nav = document.getElementById(e.key === 'ArrowLeft' ? 'mm-insp-prev' : 'mm-insp-next');
+    if (nav) { e.preventDefault(); nav.click(); }
   }
 });
 """

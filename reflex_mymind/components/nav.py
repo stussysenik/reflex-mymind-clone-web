@@ -18,12 +18,15 @@ _VIEWS = [
 def _nav_link(label: str, route: str, icon: str) -> rx.Component:
     return rx.link(
         rx.hstack(
-            rx.icon(icon, size=16), rx.text(label, font_size="14px"), spacing="1", align="center"
+            rx.icon(icon, size=16),
+            rx.text(label, font_size=theme.TEXT_SM),
+            spacing="1",
+            align="center",
         ),
         href=route,
         color=theme.INK_SOFT,
         padding="6px 10px",
-        border_radius="9px",
+        border_radius=theme.RADIUS,
         text_decoration="none",
         _hover={"color": theme.INK, "background": theme.SURFACE_ALT},
     )
@@ -35,12 +38,15 @@ def nav() -> rx.Component:
             rx.link(
                 rx.hstack(
                     rx.box(
-                        width="22px", height="22px", border_radius="7px", background=theme.ACCENT
+                        width="22px",
+                        height="22px",
+                        border_radius=theme.RADIUS_SM,
+                        background=theme.ACCENT,
                     ),
                     rx.text(
                         "mind",
-                        font_size="18px",
-                        font_weight="700",
+                        font_size=theme.TEXT_LG,
+                        font_weight=theme.WEIGHT_BOLD,
                         color=theme.INK,
                         letter_spacing="-0.02em",
                     ),
@@ -54,8 +60,8 @@ def nav() -> rx.Component:
             rx.button(
                 rx.hstack(
                     rx.icon("search", size=15),
-                    rx.text("Search", font_size="13px"),
-                    rx.text("⌘K", font_size="12px", color=theme.INK_FAINT),
+                    rx.text("Search", font_size=theme.TEXT_SM),
+                    rx.text("⌘K", font_size=theme.TEXT_META, color=theme.INK_FAINT),
                     spacing="2",
                     align="center",
                 ),
@@ -64,10 +70,11 @@ def nav() -> rx.Component:
                 background=theme.SURFACE_ALT,
                 color=theme.INK_SOFT,
                 border=f"1px solid {theme.BORDER}",
-                border_radius="10px",
+                border_radius=theme.RADIUS,
                 padding="0 12px",
                 height="36px",
             ),
+            _nav_link("Canvas", "/canvas", "frame"),
             _nav_link("Graph", "/graph", "share-2"),
             rx.box(
                 rx.icon("log-out", size=16),
@@ -76,7 +83,7 @@ def nav() -> rx.Component:
                 cursor="pointer",
                 color=theme.INK_SOFT,
                 padding="8px",
-                border_radius="9px",
+                border_radius=theme.RADIUS,
                 _hover={"color": theme.INK, "background": theme.SURFACE_ALT},
             ),
             align="center",
@@ -101,12 +108,15 @@ def _view_tab(view: str, label: str, icon: str) -> rx.Component:
     active = BoardState.view == view
     return rx.button(
         rx.hstack(
-            rx.icon(icon, size=15), rx.text(label, font_size="14px"), spacing="1", align="center"
+            rx.icon(icon, size=15),
+            rx.text(label, font_size=theme.TEXT_SM),
+            spacing="1",
+            align="center",
         ),
         on_click=BoardState.set_view(view),
         background=rx.cond(active, theme.INK, "transparent"),
         color=rx.cond(active, theme.SURFACE, theme.INK_SOFT),
-        border_radius="9px",
+        border_radius=theme.RADIUS,
         padding="0 14px",
         height="34px",
         _hover={"background": rx.cond(active, theme.INK, theme.SURFACE_ALT)},
@@ -122,7 +132,7 @@ def _type_chip(type_: str) -> rx.Component:
         cursor="pointer",
         background=rx.cond(active, theme.INK, theme.SURFACE),
         border=f"1px solid {theme.BORDER}",
-        border_radius="9px",
+        border_radius=theme.RADIUS,
         padding="7px",
         display="flex",
         transition="all 0.14s",
@@ -132,7 +142,7 @@ def _type_chip(type_: str) -> rx.Component:
 
 def board_toolbar() -> rx.Component:
     from .. import theme as _t
-    from ..api import CARD_TYPES
+    from ..theme import CARD_TYPES
 
     return rx.hstack(
         rx.hstack(*[_view_tab(v, lbl, ic) for v, lbl, ic in _VIEWS], spacing="1"),
@@ -141,7 +151,7 @@ def board_toolbar() -> rx.Component:
             BoardState.tag_filter != "",
             rx.button(
                 rx.hstack(
-                    rx.text("#" + BoardState.tag_filter, font_size="13px"),
+                    rx.text("#" + BoardState.tag_filter, font_size=theme.TEXT_SM),
                     rx.icon("x", size=13),
                     spacing="1",
                     align="center",
@@ -149,7 +159,7 @@ def board_toolbar() -> rx.Component:
                 on_click=BoardState.clear_filters,
                 background=_t.ACCENT_SOFT,
                 color=_t.INK,
-                border_radius="999px",
+                border_radius=theme.RADIUS,
                 height="32px",
             ),
             rx.fragment(),

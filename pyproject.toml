@@ -11,8 +11,22 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "playwright>=1.61.0",
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    "pytest-playwright>=0.8.0",
+    "respx>=0.23.1",
     "ruff>=0.6",
 ]
+
+[tool.pytest.ini_options]
+# Offline unit suite is the default target; the live E2E suite (tests/e2e) is
+# opt-in via scripts/e2e.sh, never collected by a bare `pytest`.
+testpaths = ["tests/unit"]
+asyncio_mode = "auto"
+# The app is a non-installed (virtual) package; put the repo root on sys.path so
+# `import reflex_mymind` resolves under a bare `pytest`.
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 100

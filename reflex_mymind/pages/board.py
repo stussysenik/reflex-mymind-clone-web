@@ -6,6 +6,7 @@ import reflex as rx
 
 from .. import theme
 from ..components.capture import capture_bar
+from ..components.inspector import media_inspector
 from ..components.layout import shell
 from ..components.masonry import empty_state, masonry
 from ..components.nav import board_toolbar
@@ -40,4 +41,5 @@ def board_page() -> rx.Component:
                 ),
             ),
         ),
+        media_inspector(),
     )

@@ -1,0 +1,22 @@
+# Keep the build context (and thus the image) lean and reproducible: no local
+# venv/build caches, no dev-only trees, no secrets.
+.git
+.github
+.venv
+.web
+__pycache__
+**/__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+tests
+scripts
+openspec
+node_modules
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+history.txt
+.impeccable.md

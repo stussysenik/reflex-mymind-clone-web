@@ -15,19 +15,6 @@ from pydantic import BaseModel, model_validator
 
 API_BASE = os.getenv("API_BASE", "http://localhost:3001")
 
-# The nine card types the API enumerates, in a stable display order.
-CARD_TYPES = (
-    "article",
-    "image",
-    "note",
-    "product",
-    "book",
-    "video",
-    "social",
-    "movie",
-    "audio",
-)
-
 # Enrichment is settled once the status leaves this set.
 PENDING_STATUSES = frozenset({"pending", "processing"})
 
@@ -43,6 +30,30 @@ class ApiError(Exception):
     @property
     def unauthorized(self) -> bool:
         return self.status_code == 401
+
+
+def source_identity(metadata: dict[str, Any], url: str) -> tuple[str, str]:
+    """Derive (domain, favicon) for a card — metadata first, URL fallback.
+
+    Pure and empty-safe: cards without a source yield ("", "") rather than raising.
+    """
+    from urllib.parse import urlparse
+
+    domain = metadata.get("domain") if isinstance(metadata, dict) else None
+    favicon = metadata.get("favicon") if isinstance(metadata, dict) else None
+    if url and not (isinstance(domain, str) and domain and isinstance(favicon, str) and favicon):
+        try:
+            parsed = urlparse(url)
+            if not (isinstance(domain, str) and domain) and parsed.hostname:
+                domain = parsed.hostname.removeprefix("www.")
+            if not (isinstance(favicon, str) and favicon) and parsed.scheme and parsed.netloc:
+                favicon = f"{parsed.scheme}://{parsed.netloc}/favicon.ico"
+        except ValueError:
+            pass
+    return (
+        domain.strip() if isinstance(domain, str) else "",
+        favicon.strip() if isinstance(favicon, str) else "",
+    )
 
 
 class Card(BaseModel):
@@ -63,6 +74,12 @@ class Card(BaseModel):
     archived_at: str = ""
     enrichment_status: str = "done"
 
+    # Derived fields — real fields (not properties) so they serialize into the
+    # frontend Var layer for `rx.foreach`/`rx.cond`. Filled by the validator below.
+    domain: str = ""
+    favicon: str = ""
+    is_pending: bool = False
+
     @model_validator(mode="before")
     @classmethod
     def _drop_nulls(cls, data: Any) -> Any:
@@ -71,9 +88,11 @@ class Card(BaseModel):
             return {k: v for k, v in data.items() if v is not None and k != "embedding"}
         return data
 
-    @property
-    def is_pending(self) -> bool:
-        return self.enrichment_status in PENDING_STATUSES
+    @model_validator(mode="after")
+    def _derive(self) -> Card:
+        self.domain, self.favicon = source_identity(self.metadata, self.url)
+        self.is_pending = self.enrichment_status in PENDING_STATUSES
+        return self
 
 
 class GraphNode(BaseModel):
