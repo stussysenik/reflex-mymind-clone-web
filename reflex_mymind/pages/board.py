@@ -19,6 +19,39 @@ _EMPTY = {
 }
 
 
+def _load_more_foot() -> rx.Component:
+    """Board foot — fetches the next page while the corpus has more cards."""
+    return rx.cond(
+        BoardState.has_more,
+        rx.center(
+            rx.button(
+                rx.cond(
+                    BoardState.loading,
+                    rx.icon("loader", size=15, class_name="mm-spin"),
+                    rx.hstack(
+                        rx.icon("arrow-down", size=15),
+                        rx.text("Load more", font_size=theme.TEXT_SM),
+                        spacing="1",
+                        align="center",
+                    ),
+                ),
+                on_click=BoardState.load_more,
+                disabled=BoardState.loading,
+                background=theme.SURFACE,
+                color=theme.INK_SOFT,
+                border=f"1px solid {theme.BORDER}",
+                border_radius=theme.RADIUS,
+                padding="0 16px",
+                height="36px",
+                _hover={"color": theme.INK, "border_color": theme.BORDER_STRONG},
+            ),
+            width="100%",
+            padding_y="28px",
+        ),
+        rx.fragment(),
+    )
+
+
 def board_page() -> rx.Component:
     return shell(
         rx.center(capture_bar(), width="100%", margin_bottom="28px"),
@@ -32,7 +65,7 @@ def board_page() -> rx.Component:
             ),
             rx.cond(
                 BoardState.cards.length() > 0,
-                masonry(BoardState.cards),
+                rx.box(masonry(BoardState.cards), _load_more_foot(), width="100%"),
                 rx.match(
                     BoardState.view,
                     ("archived", empty_state(*_EMPTY["archived"])),

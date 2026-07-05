@@ -24,7 +24,10 @@ COPY . .
 # Coolify passes the real domain at build time; the default suits a local run.
 ARG API_URL=http://localhost:8080
 ENV API_URL=${API_URL}
+# rm first: /srv pre-exists in Debian, and `mv` into an existing dir would nest
+# the site at /srv/client instead of /srv.
 RUN reflex export --frontend-only --no-zip \
+    && rm -rf /srv \
     && mv .web/build/client /srv \
     && rm -rf .web
 
@@ -33,7 +36,9 @@ FROM python:3.12-slim AS runtime
 COPY --from=caddy:2 /usr/bin/caddy /usr/bin/caddy
 
 WORKDIR /app
-RUN adduser --disabled-password --home /app --gecos "" reflex
+# chown /app itself: WORKDIR made it root-owned, and the backend recreates
+# `.web/` inside it at startup.
+RUN adduser --disabled-password --home /app --gecos "" reflex && chown reflex /app
 COPY --chown=reflex --from=build /app /app
 COPY --chown=reflex --from=build /srv /srv
 COPY --chown=reflex Caddyfile /etc/caddy/Caddyfile

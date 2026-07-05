@@ -1,15 +1,21 @@
 # Tasks — go-live-hosted-corpus
 
 ## 1. Full-corpus board (client code — start here, testable offline)
-- [ ] 1.1 `state/board.py`: add `offset`/`has_more`; `load_more` event appends the
+- [x] 1.1 `state/board.py`: add `offset`/`has_more`; `load_more` event appends the
       next page (200/page) using the existing `api.list_cards(limit, offset)`;
       view/filter changes reset paging
-- [ ] 1.2 Board foot: **Load more** control rendered only while `has_more`; wire to
+- [x] 1.2 Board foot: **Load more** control rendered only while `has_more`; wire to
       the masonry so appended cards join the columns without layout reset
-- [ ] 1.3 Unit tests (pytest + respx): append merges without duplicates, exhaustion
-      clears `has_more`, view switch resets pages
+- [x] 1.3 Unit tests (pytest + respx): append merges without duplicates, exhaustion
+      clears `has_more`, view switch resets pages (`tests/unit/test_paging.py`)
 - [ ] 1.4 Verify against local api seeded >2 pages; then (post-cutover) against the
       full corpus: rendered total equals api total
+      — local half DONE (450-card seed: 200 → 400 → 450 via Playwright, control
+      gone at exhaustion); production half blocked on phase 3.
+      Found + fixed en route: `../mymind-api` cards route ordered by `created_at`
+      alone, so offset pages skip/duplicate rows on timestamp ties — added
+      `id DESC` tiebreak (`src/routes/cards.ts`); must ship with the api redeploy
+      in 3.2
 
 ## 2. Corpus sync (from `../mymind-api`, over SSH tunnel to the box)
 - [ ] 2.1 (USER) Freeze captures — stop using the extension for the window
@@ -23,16 +29,31 @@
       drifted (idempotent)
 
 ## 3. DNS + routing
-- [ ] 3.1 Spaceship API: A records `mind.mxzou.com` + `api.mxzou.com` →
-      178.105.136.131; confirm propagation
-- [ ] 3.2 Coolify: attach `api.mxzou.com` to `mymind-api` (Traefik route + HTTPS);
-      verify `GET /health` over the public domain
-- [ ] 3.3 Coolify: create the client service from this repo's Dockerfile
-      (build arg `API_URL=https://mind.mxzou.com`, runtime
-      `API_BASE=http://mymind-api:3000`), attach `mind.mxzou.com` with websocket
-      upgrade
+- [x] 3.1 Spaceship API: A records `mind.mxzou.com` + `api.mxzou.com` →
+      178.105.136.131; confirm propagation (zone snapshot taken first; 6 existing
+      records untouched, both new records resolving publicly)
+- [x] 3.2 ~~Coolify~~ Traefik route + HTTPS for `api.mxzou.com`; `GET /health` 200
+      over the public domain with a valid Let's Encrypt cert.
+      Reality deviation: `mymind-api` is hand-run docker (not a Coolify service),
+      so routing is a Traefik dynamic file
+      (`/data/coolify/proxy/dynamic/mymind-api.yaml`) and `coolify-proxy` was
+      joined to `mymind-net` (re-join needed if the proxy container is ever
+      recreated). Also redeployed the api image from the current checkout —
+      ships the ORDER BY tiebreak fix (1.4) + Cerebras/NIM enrichment keys
+      (env at `/data/mymind-api.env`, chmod 600); corpus verified intact after.
+- [x] 3.3 Client deployed: image `reflex-mymind:prod` built ON the box (no git
+      remote → no Coolify git flow; context at `/data/reflex-mymind-build`) with
+      build arg `API_URL=https://mind.mxzou.com`, run as `mymind-client` on
+      `mymind-net` with `API_BASE=http://mymind-api:3000`; routed via
+      `/data/coolify/proxy/dynamic/mymind-client.yaml`. Two Dockerfile bugs fixed
+      en route: `/app` root-owned (backend can't mkdir `.web`) and `mv` into
+      pre-existing `/srv` nesting the site at `/srv/client`
 - [ ] 3.4 Browser check on `https://mind.mxzou.com`: sign in as owner, full board
       renders, load-more walks the corpus
+      — smoke half DONE with a disposable account (signup → board over
+      `wss://mind.mxzou.com/_event`, capture renders, zero console errors);
+      owner sign-in + full-corpus walk needs the owner password and fresh data,
+      so it lands with phase 2
 
 ## 4. Extension cutover + backup
 - [ ] 4.1 Repoint `mymind-clone-web/extension/` to `POST https://api.mxzou.com/v1/cards`

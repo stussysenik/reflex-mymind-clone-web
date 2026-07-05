@@ -18,6 +18,7 @@ from .auth import AuthState
 
 POLL_INTERVAL_S = 2.0
 POLL_MAX_TICKS = 15  # ~30s ceiling, per design D4
+PAGE_SIZE = 200
 
 # domain fragment -> card type, for capture inference
 _URL_TYPE_HINTS = {
@@ -59,6 +60,22 @@ def remove_card(cards: list[Card], card_id: str) -> list[Card]:
     return [c for c in cards if c.id != card_id]
 
 
+def apply_page(
+    cards: list[Card], page: list[Card], offset: int, total: int
+) -> tuple[list[Card], int, bool]:
+    """Merge one fetched page into ``cards``; return (cards, next_offset, has_more).
+
+    Ids already present are dropped: an optimistic capture prepends locally and
+    shifts server offsets, so page boundaries can overlap. ``next_offset`` advances
+    by the raw page length (server-side position, not merged length), and an empty
+    page always exhausts paging even if ``total`` claims otherwise.
+    """
+    seen = {c.id for c in cards}
+    merged = [*cards, *(c for c in page if c.id not in seen)]
+    next_offset = offset + len(page)
+    return merged, next_offset, bool(page) and next_offset < total
+
+
 class BoardState(rx.State):
     """The card collection and every mutation against it."""
 
@@ -66,6 +83,8 @@ class BoardState(rx.State):
     view: str = "active"
     type_filter: str = ""
     tag_filter: str = ""
+    offset: int = 0
+    has_more: bool = False
     loading: bool = False
     error: str = ""
 
@@ -133,8 +152,32 @@ class BoardState(rx.State):
         self.error = ""
         try:
             token = await self._token()
-            self.cards, _ = await api.list_cards(
-                token, view=self.view, type=self.type_filter, tag=self.tag_filter
+            page, total = await api.list_cards(
+                token, view=self.view, type=self.type_filter, tag=self.tag_filter, limit=PAGE_SIZE
+            )
+            self.cards, self.offset, self.has_more = apply_page([], page, 0, total)
+        except api.ApiError as exc:
+            return await self._on_error(exc)
+        finally:
+            self.loading = False
+
+    @rx.event
+    async def load_more(self):
+        if self.loading or not self.has_more:
+            return
+        self.loading = True
+        try:
+            token = await self._token()
+            page, total = await api.list_cards(
+                token,
+                view=self.view,
+                type=self.type_filter,
+                tag=self.tag_filter,
+                limit=PAGE_SIZE,
+                offset=self.offset,
+            )
+            self.cards, self.offset, self.has_more = apply_page(
+                self.cards, page, self.offset, total
             )
         except api.ApiError as exc:
             return await self._on_error(exc)
