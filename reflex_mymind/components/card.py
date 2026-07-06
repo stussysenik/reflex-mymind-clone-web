@@ -20,6 +20,30 @@ if TYPE_CHECKING:
     from ..api import Card
 
 
+def _stack_badge(card: Card) -> rx.Component:
+    """×N indicator on a card that folds a duplicate group (design D2)."""
+    return rx.cond(
+        card.dupe_count > 1,
+        rx.hstack(
+            rx.icon("layers", size=11, color=theme.INK_FAINT),
+            rx.text("×", card.dupe_count, font_family=theme.MONO, font_size=theme.TEXT_META),
+            spacing="1",
+            align="center",
+            position="absolute",
+            top="8px",
+            left="8px",
+            z_index="2",
+            color=theme.INK_SOFT,
+            background=theme.SURFACE,
+            border=f"1px solid {theme.BORDER}",
+            border_radius=theme.RADIUS_SM,
+            padding="2px 6px",
+            title=f"{card.dupe_count} copies folded",
+        ),
+        rx.fragment(),
+    )
+
+
 def _status_chip(card: Card) -> rx.Component:
     return rx.cond(
         card.is_pending,
@@ -153,7 +177,14 @@ def _display(card: Card) -> rx.Component:
                 border_bottom_left_radius="0px",
                 border_bottom_right_radius="0px",
                 loading="lazy",
-                class_name="mm-reveal",
+                # `mm-skeleton` shimmers behind the image until it paints; a known
+                # aspect-ratio reserves the space so the masonry never reflows on load.
+                class_name="mm-reveal mm-skeleton",
+                style={
+                    "objectFit": "cover",
+                    "display": "block",
+                    "aspectRatio": rx.cond(card.image_aspect != "", card.image_aspect, "auto"),
+                },
             ),
             rx.hstack(
                 rx.text(type_label(card.type), style=theme.LABEL_STYLE, color=theme.INK_FAINT),
@@ -224,16 +255,23 @@ def _display(card: Card) -> rx.Component:
             rx.fragment(),
         ),
         _tag_pills(card),
-        on_click=BoardState.open_inspect(card.id),
+        # focus_card (not open_inspect) so the same card works on the board AND as a
+        # search / related hit that isn't in the board's `cards` list.
+        on_click=BoardState.focus_card(card),
         cursor="pointer",
     )
 
 
 def card_view(card: Card) -> rx.Component:
     return rx.box(
+        _stack_badge(card),
         rx.cond(BoardState.editing_id == card.id, _edit_form(card), _display(card)),
         _actions(card),
-        class_name=rx.cond(card.is_pending, "mm-card mm-pending", "mm-card"),
+        class_name=rx.cond(
+            card.id == BoardState.arrived_id,
+            "mm-card mm-arrived",
+            rx.cond(card.is_pending, "mm-card mm-pending", "mm-card"),
+        ),
         position="relative",
         background=theme.SURFACE,
         border=f"1px solid {theme.BORDER}",

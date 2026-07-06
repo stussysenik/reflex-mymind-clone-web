@@ -149,17 +149,78 @@ async def test_restore_card():
 
 
 @respx.mock
-async def test_search_maps_query_and_parses_list():
+async def test_search_maps_query_and_parses_cards_with_exact_ids():
     route = respx.get(f"{BASE}/v1/search/").mock(
-        return_value=httpx.Response(200, json={"cards": [{"id": "s1"}, {"id": "s2"}]})
+        return_value=httpx.Response(
+            200,
+            json={"cards": [{"id": "s1"}, {"id": "s2"}], "exact_ids": ["s1"]},
+        )
     )
-    results = await api.search(TOKEN, "coffee")
-    assert [c.id for c in results] == ["s1", "s2"]
-    assert all(isinstance(c, api.Card) for c in results)
+    cards, exact_ids = await api.search(TOKEN, "coffee")
+    assert [c.id for c in cards] == ["s1", "s2"]
+    assert all(isinstance(c, api.Card) for c in cards)
+    assert exact_ids == ["s1"]
     req = route.calls.last.request
     assert req.url.path == "/v1/search/"
     assert dict(req.url.params) == {"q": "coffee"}
     assert req.headers["authorization"] == f"Bearer {TOKEN}"
+
+
+@respx.mock
+async def test_search_defaults_exact_ids_to_empty():
+    respx.get(f"{BASE}/v1/search/").mock(
+        return_value=httpx.Response(200, json={"cards": [{"id": "s1"}]})
+    )
+    cards, exact_ids = await api.search(TOKEN, "coffee")
+    assert [c.id for c in cards] == ["s1"]
+    assert exact_ids == []
+
+
+@respx.mock
+async def test_similar_maps_k_param_and_parses_cards():
+    route = respx.get(f"{BASE}/v1/cards/abc/similar").mock(
+        return_value=httpx.Response(200, json={"cards": [{"id": "n1"}, {"id": "n2"}]})
+    )
+    cards = await api.similar(TOKEN, "abc", k=8)
+    assert [c.id for c in cards] == ["n1", "n2"]
+    assert all(isinstance(c, api.Card) for c in cards)
+    req = route.calls.last.request
+    assert req.url.path == "/v1/cards/abc/similar"
+    assert dict(req.url.params) == {"k": "8"}
+    assert req.headers["authorization"] == f"Bearer {TOKEN}"
+
+
+@respx.mock
+async def test_group_parses_cards():
+    route = respx.get(f"{BASE}/v1/cards/abc/group").mock(
+        return_value=httpx.Response(200, json={"cards": [{"id": "c1"}, {"id": "c2"}]})
+    )
+    cards = await api.group(TOKEN, "abc")
+    assert [c.id for c in cards] == ["c1", "c2"]
+    req = route.calls.last.request
+    assert req.url.path == "/v1/cards/abc/group"
+    assert req.headers["authorization"] == f"Bearer {TOKEN}"
+
+
+@respx.mock
+async def test_weave_posts_ids_and_parses_card():
+    route = respx.post(f"{BASE}/v1/weave/").mock(
+        return_value=httpx.Response(200, json={"id": "woven", "title": "Synthesis"})
+    )
+    card = await api.weave(TOKEN, ["a", "b"], intent="compare")
+    assert isinstance(card, api.Card)
+    assert card.id == "woven"
+    req = route.calls.last.request
+    assert req.url.path == "/v1/weave/"
+    assert _body(req) == {"card_ids": ["a", "b"], "intent": "compare"}
+    assert req.headers["authorization"] == f"Bearer {TOKEN}"
+
+
+@respx.mock
+async def test_weave_omits_blank_intent():
+    respx.post(f"{BASE}/v1/weave/").mock(return_value=httpx.Response(200, json={"id": "woven"}))
+    await api.weave(TOKEN, ["a", "b"])
+    assert _body(respx.calls.last.request) == {"card_ids": ["a", "b"]}
 
 
 @respx.mock

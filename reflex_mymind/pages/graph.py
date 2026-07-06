@@ -27,6 +27,9 @@ def _stat(value, label: str) -> rx.Component:
 
 
 def _edges() -> rx.Component:
+    # Manual links read as solid hairlines; semantic (KNN-materialized) links are
+    # dashed and faint so meaning-based connections stay legible but recede. Stroke
+    # width tracks edge weight (similarity / strength).
     return rx.foreach(
         GraphState.edge_x1,
         lambda x1, i: rx.el.svg.line(
@@ -35,8 +38,46 @@ def _edges() -> rx.Component:
             x2=GraphState.edge_x2[i],
             y2=GraphState.edge_y2[i],
             stroke=theme.BORDER_STRONG,
-            custom_attrs={"strokeWidth": "1.5"},
+            custom_attrs={
+                "strokeWidth": 0.75 + GraphState.edge_weight[i] * 1.75,
+                "strokeDasharray": rx.cond(GraphState.edge_kind[i] == "semantic", "4 3", "none"),
+                "strokeOpacity": rx.cond(GraphState.edge_kind[i] == "semantic", 0.4, 0.85),
+            },
         ),
+    )
+
+
+def _legend() -> rx.Component:
+    def row(dash: str, label: str) -> rx.Component:
+        return rx.hstack(
+            rx.el.svg(
+                rx.el.svg.line(
+                    x1="0",
+                    y1="5",
+                    x2="22",
+                    y2="5",
+                    stroke=theme.BORDER_STRONG,
+                    custom_attrs={"strokeWidth": "1.5", "strokeDasharray": dash},
+                ),
+                width="22",
+                height="10",
+            ),
+            rx.text(label, font_family=theme.MONO, font_size=theme.TEXT_META, color=theme.INK_SOFT),
+            spacing="2",
+            align="center",
+        )
+
+    return rx.vstack(
+        row("none", "manual"),
+        row("4 3", "semantic"),
+        spacing="1",
+        position="absolute",
+        bottom="16px",
+        left="16px",
+        background=theme.SURFACE,
+        border=f"1px solid {theme.BORDER}",
+        border_radius=theme.RADIUS_SM,
+        padding="8px 12px",
     )
 
 
@@ -324,6 +365,7 @@ def graph_page() -> rx.Component:
             custom_attrs={"preserveAspectRatio": "xMidYMid meet"},
             style={"cursor": "grab", "userSelect": "none"},
         ),
+        _legend(),
         rx.cond(
             GraphState.selected_title != "",
             rx.box(

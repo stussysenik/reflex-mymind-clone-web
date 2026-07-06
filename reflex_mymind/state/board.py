@@ -60,6 +60,12 @@ def remove_card(cards: list[Card], card_id: str) -> list[Card]:
     return [c for c in cards if c.id != card_id]
 
 
+def prepend_card(cards: list[Card], card: Card) -> list[Card]:
+    """Return a new list with ``card`` at the front, de-duplicated by id — the
+    woven-card arrival: it lands on top exactly once even if it already existed."""
+    return [card, *remove_card(cards, card.id)]
+
+
 def apply_page(
     cards: list[Card], page: list[Card], offset: int, total: int
 ) -> tuple[list[Card], int, bool]:
@@ -100,8 +106,20 @@ class BoardState(rx.State):
     inspect_id: str = ""
     inspect_open: bool = False
     zoomed: bool = False
+    # A card opened in the inspector that isn't in `cards` (a search or related hit).
+    inspect_external: Card = Card()
+    related: list[Card] = []  # semantic neighbours of the inspected card
+    group_members: list[Card] = []  # the inspected card's duplicate group
+
+    # weave: synthesizing selected cards into a new woven note
+    weaving: bool = False
+    arrived_id: str = ""  # a freshly-woven card, briefly highlighted on arrival
 
     # --- helpers ----------------------------------------------------------
+
+    @rx.event
+    def dismiss_error(self):
+        self.error = ""
 
     @rx.event
     def set_capture_text(self, v: str):
@@ -322,7 +340,10 @@ class BoardState(rx.State):
 
     @rx.var
     def inspected(self) -> Card:
-        """The card currently open in the inspector (empty when none)."""
+        """The card currently open in the inspector (empty when none). An external
+        card (search / related hit not in ``cards``) takes precedence."""
+        if self.inspect_external.id:
+            return self.inspect_external
         return next((c for c in self.cards if c.id == self.inspect_id), Card())
 
     @rx.var
@@ -333,11 +354,96 @@ class BoardState(rx.State):
                 return i + 1
         return 0
 
+    @rx.var
+    def has_group(self) -> bool:
+        return len(self.group_members) > 1
+
+    def _open_meta(self, card_id: str) -> list:
+        """Side events fired whenever a card opens: load its neighbours + group."""
+        return [BoardState.load_related(card_id), BoardState.load_group(card_id)]
+
     @rx.event
     def open_inspect(self, card_id: str):
+        self.inspect_external = Card()
+        self.related = []
+        self.group_members = []
         self.inspect_id = card_id
         self.zoomed = False
         self.inspect_open = True
+        return self._open_meta(card_id)
+
+    @rx.event
+    def focus_card(self, card: Card):
+        """Open an arbitrary card in the inspector — a search or related-rail hit
+        that need not be in ``cards``."""
+        self.inspect_external = card
+        self.related = []
+        self.group_members = []
+        self.inspect_id = card.id
+        self.zoomed = False
+        self.inspect_open = True
+        return self._open_meta(card.id)
+
+    @rx.event(background=True)
+    async def load_related(self, card_id: str):
+        async with self:
+            token = await self._token()
+        try:
+            cards = await api.similar(token, card_id, k=8)
+        except api.ApiError:
+            return
+        async with self:
+            if self.inspect_id == card_id:  # still the open card
+                self.related = cards
+
+    @rx.event(background=True)
+    async def load_group(self, card_id: str):
+        async with self:
+            token = await self._token()
+        try:
+            members = await api.group(token, card_id)
+        except api.ApiError:
+            return
+        async with self:
+            if self.inspect_id == card_id:
+                self.group_members = members
+
+    @rx.event(background=True)
+    async def weave_cards(self, card_ids: list[str]):
+        """Synthesize the given cards into a new woven note; prepend it with an
+        arrival highlight. Failure surfaces in the error banner, board unchanged."""
+        async with self:
+            if self.weaving:
+                return
+            self.weaving = True
+            self.error = ""
+            token = await self._token()
+        try:
+            card = await api.weave(token, card_ids)
+        except api.ApiError as exc:
+            async with self:
+                self.weaving = False
+                self.error = exc.message
+            return
+        async with self:
+            self.weaving = False
+            self.inspect_open = False
+            self.cards = prepend_card(self.cards, card)
+            self.arrived_id = card.id
+        await asyncio.sleep(2.4)
+        async with self:
+            if self.arrived_id == card.id:
+                self.arrived_id = ""
+
+    @rx.event
+    def weave_current(self):
+        """Weave the inspected card together with its related rail."""
+        ids = [self.inspect_id, *[c.id for c in self.related]]
+        ids = list(dict.fromkeys(ids))[:12]  # dedupe, cap 12
+        if len(ids) < 2:
+            self.error = "Need at least two cards to weave."
+            return
+        return BoardState.weave_cards(ids)
 
     @rx.event
     def set_inspect_open(self, value: bool):
@@ -355,20 +461,27 @@ class BoardState(rx.State):
     def toggle_zoom(self):
         self.zoomed = not self.zoomed
 
-    def _step_inspect(self, delta: int) -> None:
+    def _step_inspect(self, delta: int) -> str:
         idx = next((i for i, c in enumerate(self.cards) if c.id == self.inspect_id), -1)
         nxt = idx + delta
         if idx != -1 and 0 <= nxt < len(self.cards):
+            self.inspect_external = Card()
             self.inspect_id = self.cards[nxt].id
             self.zoomed = False
+            return self.inspect_id
+        return ""
 
     @rx.event
     def inspect_next(self):
-        self._step_inspect(1)
+        cid = self._step_inspect(1)
+        if cid:
+            return self._open_meta(cid)
 
     @rx.event
     def inspect_prev(self):
-        self._step_inspect(-1)
+        cid = self._step_inspect(-1)
+        if cid:
+            return self._open_meta(cid)
 
     async def _inspect_mutate(self, fn):
         """Close the inspector, then run a lifecycle mutation on its card."""

@@ -19,11 +19,16 @@ constellation.
 
 ## 🔐 Login Credentials
 
-**Test Account:**
+**Your corpus (local dev, after `./scripts/dev.sh`):**
 ```
-Email:    test@mymind.local
-Password: TestPass123!
+Email:    itsmxzou@gmail.com
+Password: devpass123
 ```
+This is the real ~3,130-card corpus (`user:ompesh45fnskawn3w6xc`). `dev.sh` imports it
+from `../mymind-api/backups/*.surql` on first boot and sets `devpass123` locally — the
+production password on the hosted box is unchanged. The latest hosted DB is
+`curate-your-own-network.stussysenik.com`. (Accounts matching `e2e+…` / `perf+…` /
+`itsmxzou+reflexdemo` are throwaway test data, not the corpus.)
 
 Or create a new account via **Sign up** on the login page.
 
@@ -91,18 +96,28 @@ scripts/e2e.sh  live pre-deploy gate            Dockerfile · Caddyfile  product
 
 ## Run
 
-Requires [`uv`](https://docs.astral.sh/uv/), [`bun`](https://bun.sh), and SurrealDB running locally.
+Requires [`uv`](https://docs.astral.sh/uv/), [`bun`](https://bun.sh), and
+[`surreal`](https://surrealdb.com/install) on `PATH`, plus the sibling `../mymind-api`.
 
-**Quick start (includes mymind-api):**
+**One command — the whole self-hosted stack:**
 ```bash
 ./scripts/dev.sh
 ```
-This starts both the mymind-api and the Reflex frontend. The script automatically starts
-the API if it isn't already running.
+Brings up, health-gated, with one Ctrl-C tearing it all down:
 
-**Frontend only (if API is already running):**
+| Service | Port | Notes |
+|---------|------|-------|
+| SurrealDB | `127.0.0.1:8200` | **Persistent** rocksdb at `../mymind-api/.surreal-data` — survives restarts. First boot imports the latest `../mymind-api/backups/*.surql` corpus (your real cards) and sets the local `devpass123`; later boots reuse the data on disk. |
+| mymind-api | `127.0.0.1:3001` | `bun`, pointed at the local Surreal. |
+| Reflex | `127.0.0.1:3005` (frontend) / `:8011` (backend) | `API_BASE=http://localhost:3001`. |
+
+Ports are deliberately off `:3000`/`:8000` (a sibling `reflex-perplexica` stack squats
+those). Open http://localhost:3005 and sign in with the credentials above — the board
+loads all ~2,277 active canonical cards via infinite scroll.
+
+**Frontend only, against the live hosted API:**
 ```bash
-uv sync && cp .env.example .env && uv run reflex run
+./scripts/dev.sh --remote     # API_BASE → curate-your-own-network.stussysenik.com
 ```
 
 **Manual setup:**

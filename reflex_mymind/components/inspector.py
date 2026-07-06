@@ -65,6 +65,120 @@ def _media(card) -> rx.Component:
     )
 
 
+def _mini(card) -> rx.Component:
+    """A small clickable card thumbnail for the related rail / group strip."""
+    return rx.box(
+        rx.cond(
+            card.image_url != "",
+            rx.image(
+                src=card.image_url,
+                style={"width": "100%", "height": "72px", "objectFit": "cover", "display": "block"},
+            ),
+            rx.text(
+                rx.cond(card.title != "", card.title, type_label(card.type)),
+                font_size=theme.TEXT_META,
+                color=theme.INK_SOFT,
+                padding="8px",
+                style={
+                    "display": "-webkit-box",
+                    "WebkitLineClamp": "3",
+                    "WebkitBoxOrient": "vertical",
+                    "overflow": "hidden",
+                },
+            ),
+        ),
+        on_click=BoardState.focus_card(card),
+        flex="0 0 128px",
+        width="128px",
+        min_height="72px",
+        background=theme.SURFACE_ALT,
+        border=f"1px solid {theme.BORDER}",
+        border_radius=theme.RADIUS_SM,
+        overflow="hidden",
+        cursor="pointer",
+        transition="border-color 0.15s",
+        _hover={"border_color": theme.BORDER_STRONG},
+    )
+
+
+def _rail(cards, overflow_key: str) -> rx.Component:
+    return rx.hstack(
+        rx.foreach(cards, _mini),
+        spacing="2",
+        width="100%",
+        overflow_x="auto",
+        padding_bottom="4px",
+        style={"scrollbarWidth": "thin"},
+        key=overflow_key,
+    )
+
+
+def _group_strip() -> rx.Component:
+    """The inspected card's duplicate group (design D2 stack view)."""
+    return rx.cond(
+        BoardState.has_group,
+        rx.box(
+            rx.hstack(
+                rx.icon("layers", size=13, color=theme.INK_FAINT),
+                rx.text(
+                    BoardState.group_members.length(),
+                    " copies of this card",
+                    style=theme.LABEL_STYLE,
+                    color=theme.INK_FAINT,
+                ),
+                align="center",
+                spacing="2",
+                margin_bottom="10px",
+            ),
+            _rail(BoardState.group_members, "group"),
+            margin_top="6px",
+            margin_bottom="16px",
+            padding_top="14px",
+            border_top=f"1px solid {theme.BORDER}",
+        ),
+        rx.fragment(),
+    )
+
+
+def _related_rail() -> rx.Component:
+    """Semantic neighbours of the inspected card + the Weave action (design D4/D5)."""
+    return rx.cond(
+        BoardState.related.length() > 0,
+        rx.box(
+            rx.hstack(
+                rx.text("Related", style=theme.LABEL_STYLE, color=theme.INK_FAINT),
+                rx.spacer(),
+                rx.button(
+                    rx.cond(
+                        BoardState.weaving,
+                        rx.icon("loader", size=13, class_name="mm-spin"),
+                        rx.hstack(
+                            rx.icon("sparkles", size=13),
+                            rx.text("Weave"),
+                            spacing="1",
+                            align="center",
+                        ),
+                    ),
+                    on_click=BoardState.weave_current,
+                    disabled=BoardState.weaving,
+                    background=theme.INK,
+                    color=theme.SURFACE,
+                    size="1",
+                    title="Synthesize this card and its related into a new note",
+                ),
+                align="center",
+                width="100%",
+                margin_bottom="10px",
+            ),
+            _rail(BoardState.related, "related"),
+            margin_top="6px",
+            padding_top="14px",
+            border_top=f"1px solid {theme.BORDER}",
+        ),
+        rx.fragment(),
+    )
+
+
 def media_inspector() -> rx.Component:
     c = BoardState.inspected
     return rx.dialog.root(
@@ -177,6 +291,8 @@ def media_inspector() -> rx.Component:
                 color=theme.INK_FAINT,
                 margin_bottom="16px",
             ),
+            _group_strip(),
+            _related_rail(),
             # lifecycle actions
             rx.hstack(
                 _action("pencil", "Edit", BoardState.inspect_edit),
@@ -191,6 +307,7 @@ def media_inspector() -> rx.Component:
                 padding_top="14px",
                 border_top=f"1px solid {theme.BORDER}",
             ),
+            class_name="mm-inspector",
             style={
                 "fontFamily": theme.MONO,
                 "background": theme.SURFACE,

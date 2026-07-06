@@ -33,6 +33,83 @@
   animation: mm-card-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Stagger the first screenful so the initial board load cascades in rather than
+   snapping as a block. Capped at 12 so later pages (and huge corpora) arrive
+   promptly instead of waiting behind an ever-growing delay. */
+.mm-card:nth-child(1) {
+  animation-delay: 0.02s;
+}
+.mm-card:nth-child(2) {
+  animation-delay: 0.04s;
+}
+.mm-card:nth-child(3) {
+  animation-delay: 0.06s;
+}
+.mm-card:nth-child(4) {
+  animation-delay: 0.08s;
+}
+.mm-card:nth-child(5) {
+  animation-delay: 0.1s;
+}
+.mm-card:nth-child(6) {
+  animation-delay: 0.12s;
+}
+.mm-card:nth-child(7) {
+  animation-delay: 0.14s;
+}
+.mm-card:nth-child(8) {
+  animation-delay: 0.16s;
+}
+.mm-card:nth-child(9) {
+  animation-delay: 0.18s;
+}
+.mm-card:nth-child(10) {
+  animation-delay: 0.2s;
+}
+.mm-card:nth-child(11) {
+  animation-delay: 0.22s;
+}
+.mm-card:nth-child(12) {
+  animation-delay: 0.24s;
+}
+
+/* Woven arrival — a freshly synthesised card lands on top and pulses a warm ring
+   twice, then settles. Cleared by state (`arrived_id`) after ~2.4s. */
+@keyframes mm-arrived {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(164, 68, 59, 0);
+  }
+  15% {
+    box-shadow: 0 0 0 3px rgba(164, 68, 59, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgba(164, 68, 59, 0.16);
+  }
+}
+.mm-arrived {
+  animation:
+    mm-card-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both,
+    mm-arrived 2.4s ease-in-out;
+  border-color: #a4443b;
+}
+
+/* Inspector open — a quiet scale-fade so the overlay grows from the board rather
+   than blinking in. */
+@keyframes mm-inspector-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.mm-inspector {
+  animation: mm-inspector-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Enrichment reveal — title, image, and tags fade in as the model fills them in,
    so the card visibly "materialises" the moment enrichment lands. */
 @keyframes mm-reveal {
@@ -67,11 +144,41 @@
 /* Respect users who ask for less motion — collapse to a plain fade, no travel. */
 @media (prefers-reduced-motion: reduce) {
   .mm-card,
-  .mm-reveal {
+  .mm-reveal,
+  .mm-inspector {
     animation-duration: 0.01ms;
+    animation-delay: 0ms;
     transform: none;
   }
-  .mm-pending {
+  .mm-pending,
+  .mm-arrived {
+    animation: none;
+  }
+  .mm-arrived {
+    border-color: #a4443b;
+  }
+}
+
+/* Skeleton shimmer — a slow sheen sweeping across placeholder blocks while the
+   first board load (or an appended page) is in flight. */
+@keyframes mm-shimmer {
+  from {
+    background-position: -180% 0;
+  }
+  to {
+    background-position: 180% 0;
+  }
+}
+.mm-skeleton {
+  background:
+    linear-gradient(90deg, #f3f3f0 0%, #ececE8 20%, #f3f3f0 40%, #f3f3f0 100%) no-repeat;
+  background-size: 200% 100%;
+  animation: mm-shimmer 1.4s ease-in-out infinite;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-skeleton {
     animation: none;
   }
 }

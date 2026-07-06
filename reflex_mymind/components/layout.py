@@ -33,6 +33,28 @@ document.addEventListener('keydown', function(e) {
     if (nav) { e.preventDefault(); nav.click(); }
   }
 });
+
+// Infinite scroll: when the board's foot sentinel nears the viewport, click the
+// hidden load-more trigger (which no-ops server-side once the corpus is exhausted).
+// The sentinel only exists while `has_more` is true, so when the board runs out it
+// is removed from the DOM and the observer naturally stops firing. A MutationObserver
+// re-attaches the IntersectionObserver whenever the sentinel re-renders.
+(function() {
+  var io = new IntersectionObserver(function(entries) {
+    for (var i = 0; i < entries.length; i++) {
+      if (entries[i].isIntersecting) {
+        var t = document.getElementById('mm-load-trigger');
+        if (t) t.click();
+      }
+    }
+  }, { rootMargin: '600px' });
+  function attach() {
+    var s = document.getElementById('mm-load-sentinel');
+    if (s && !s.dataset.observed) { s.dataset.observed = '1'; io.observe(s); }
+  }
+  attach();
+  new MutationObserver(attach).observe(document.body, { childList: true, subtree: true });
+})();
 """
 
 

@@ -86,7 +86,7 @@ def layout_graph(data: GraphData) -> dict:
         ys.append(int(round(y)))
         rs.append(int(8 + min(degree.get(node.id, 0), 8) * 3))
 
-    ex1, ey1, ex2, ey2 = [], [], [], []
+    ex1, ey1, ex2, ey2, ekind, eweight = [], [], [], [], [], []
     for e in data.edges:
         if e.in_ in pos and e.out in pos:
             (x1, y1), (x2, y2) = pos[e.in_], pos[e.out]
@@ -94,6 +94,8 @@ def layout_graph(data: GraphData) -> dict:
             ey1.append(int(round(y1)))
             ex2.append(int(round(x2)))
             ey2.append(int(round(y2)))
+            ekind.append(e.kind)
+            eweight.append(round(e.weight, 3))
 
     return {
         "node_ids": ids,
@@ -106,6 +108,8 @@ def layout_graph(data: GraphData) -> dict:
         "edge_y1": ey1,
         "edge_x2": ex2,
         "edge_y2": ey2,
+        "edge_kind": ekind,
+        "edge_weight": eweight,
         "total_cards": n,
         "total_edges": len(ex1),
     }
@@ -124,6 +128,8 @@ class GraphState(rx.State):
     edge_y1: list[int] = []
     edge_x2: list[int] = []
     edge_y2: list[int] = []
+    edge_kind: list[str] = []
+    edge_weight: list[float] = []
     total_cards: int = 0
     total_edges: int = 0
     loading: bool = False
@@ -148,6 +154,7 @@ class GraphState(rx.State):
             r["edge_x2"],
             r["edge_y2"],
         )
+        self.edge_kind, self.edge_weight = r["edge_kind"], r["edge_weight"]
         self.total_cards, self.total_edges = r["total_cards"], r["total_edges"]
 
     @rx.event

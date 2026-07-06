@@ -6,6 +6,57 @@ import reflex as rx
 
 from .. import theme
 from ..state import UIState
+from .atoms import type_icon
+
+
+def _result_row(card, highlighted) -> rx.Component:
+    """One inline search result — highlighted by keyboard, clickable to open."""
+    return rx.hstack(
+        type_icon(card.type, size=15, color=theme.INK_FAINT),
+        rx.text(
+            rx.cond(card.title != "", card.title, card.content),
+            font_size=theme.TEXT_SM,
+            color=theme.INK,
+            overflow="hidden",
+            text_overflow="ellipsis",
+            white_space="nowrap",
+            flex="1",
+        ),
+        rx.cond(
+            card.dupe_count > 1,
+            rx.text(
+                "×",
+                card.dupe_count,
+                font_family=theme.MONO,
+                font_size=theme.TEXT_META,
+                color=theme.INK_FAINT,
+            ),
+            rx.fragment(),
+        ),
+        on_click=UIState.open_card(card),
+        align="center",
+        spacing="3",
+        padding="9px 12px",
+        border_radius=theme.RADIUS,
+        cursor="pointer",
+        width="100%",
+        background=rx.cond(highlighted, theme.SURFACE_ALT, "transparent"),
+        _hover={"background": theme.SURFACE_ALT},
+    )
+
+
+def _result_group(label: str, cards, offset) -> rx.Component:
+    return rx.cond(
+        cards.length() > 0,
+        rx.box(
+            rx.text(label, style=theme.LABEL_STYLE, color=theme.INK_FAINT, padding="8px 12px 4px"),
+            rx.foreach(
+                cards,
+                lambda card, i: _result_row(card, UIState.command_highlight == (offset + i)),
+            ),
+        ),
+        rx.fragment(),
+    )
 
 
 def _command_row(label: str, icon: str, on_click) -> rx.Component:
@@ -68,10 +119,14 @@ def command_palette() -> rx.Component:
                         border_bottom=f"1px solid {theme.BORDER}",
                     ),
                     rx.vstack(
+                        _result_group("Exact", UIState.command_exact, 0),
+                        _result_group(
+                            "By meaning", UIState.command_semantic, UIState.command_exact.length()
+                        ),
                         rx.cond(
                             UIState.command_query != "",
                             _command_row(
-                                f'Search for "{UIState.command_query}"',
+                                f'Search everything for "{UIState.command_query}"',
                                 "corner-down-left",
                                 UIState.run_command_search,
                             ),
@@ -83,6 +138,8 @@ def command_palette() -> rx.Component:
                         spacing="0",
                         width="100%",
                         padding="8px",
+                        max_height="56vh",
+                        overflow_y="auto",
                     ),
                     spacing="0",
                     width="100%",

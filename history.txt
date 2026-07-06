@@ -1,2 +1,8 @@
 #V2
 SELECT count() FROM card GROUP ALL; SELECT count() FROM user GROUP ALL; SELECT count() FROM tag GROUP ALL;
+SELECT count() FROM card GROUP ALL; SELECT count() FROM user GROUP ALL;
+SELECT user_id, count() AS n FROM card GROUP BY user_id ORDER BY n DESC LIMIT 5; SELECT id, email FROM user LIMIT 8;
+SELECT email FROM user:2cxbzykvwtzomqb83yg2;
+UPDATE user:ompesh45fnskawn3w6xc SET pass = crypto::argon2::generate('devpass123'); SELECT email, id FROM user:ompesh45fnskawn3w6xc;
+SELECT count() FROM card  GROUP ALL;
+SELECT count() FROM card WHERE user_id = user:ompesh45fnskawn3w6xc GROUP ALL;

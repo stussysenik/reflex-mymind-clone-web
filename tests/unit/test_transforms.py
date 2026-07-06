@@ -13,8 +13,9 @@ import pytest
 
 from reflex_mymind import api, theme
 from reflex_mymind.components.atoms import label_for, meta_for
-from reflex_mymind.state.board import infer_payload, remove_card, replace_card
+from reflex_mymind.state.board import infer_payload, prepend_card, remove_card, replace_card
 from reflex_mymind.state.graph import layout_graph
+from reflex_mymind.state.search import is_current, should_search
 
 
 def _card(card_id: str, title: str = "") -> api.Card:
@@ -88,6 +89,41 @@ def test_remove_card_drops_by_id_and_preserves_snapshot():
     assert [c.id for c in out] == ["2"]
     assert len(cards) == 2  # snapshot preserved for rollback
     assert out is not cards
+
+
+# --- weave arrival: prepend the woven card, de-duped, non-mutating ---------
+
+
+def test_prepend_card_puts_new_card_first():
+    cards = [_card("1"), _card("2")]
+    out = prepend_card(cards, _card("woven"))
+    assert [c.id for c in out] == ["woven", "1", "2"]
+    assert cards == [_card("1"), _card("2")]  # input untouched — failure path relies on this
+    assert out is not cards
+
+
+def test_prepend_card_dedupes_when_card_already_present():
+    # A folded/re-woven card must surface exactly once, at the top.
+    cards = [_card("1"), _card("woven", "stale"), _card("2")]
+    out = prepend_card(cards, _card("woven", "fresh"))
+    assert [c.id for c in out] == ["woven", "1", "2"]
+    assert out[0].title == "fresh"
+
+
+# --- search guards: min length + stale-response sequence guard (D3) --------
+
+
+@pytest.mark.parametrize(
+    "query,expected",
+    [("", False), (" a ", False), ("ab", True), ("  hi  ", True), ("coffee", True)],
+)
+def test_should_search_requires_min_chars_after_strip(query, expected):
+    assert should_search(query) is expected
+
+
+def test_is_current_only_renders_the_latest_sequence():
+    assert is_current(5, 5) is True  # response matches the latest keystroke
+    assert is_current(4, 5) is False  # a newer query superseded it mid-flight
 
 
 # --- 4. deterministic graph layout ----------------------------------------
@@ -181,6 +217,20 @@ def test_graph_3d_layout_deterministic_json():
     for n in parsed["nodes"]:
         assert abs(n["x"] ** 2 + n["y"] ** 2 + n["z"] ** 2 - 1) < 0.01  # unit sphere
         assert n["c"].startswith("#")  # unknown type falls back to a real colour
+
+
+def test_image_aspect_ratio_from_scraped_dimensions():
+    from reflex_mymind.api import image_aspect_ratio
+
+    # both dims present -> a CSS ratio string
+    assert image_aspect_ratio({"image_width": 1200, "image_height": 630}) == "1200 / 630"
+    assert api.Card(metadata={"image_width": 800, "image_height": 600}).image_aspect == "800 / 600"
+    # missing / zero / bad values -> "" (card falls back to natural height)
+    assert image_aspect_ratio({}) == ""
+    assert image_aspect_ratio({"image_width": 1200}) == ""
+    assert image_aspect_ratio({"image_width": 0, "image_height": 630}) == ""
+    assert image_aspect_ratio({"image_width": "x", "image_height": "y"}) == ""
+    assert api.Card().image_aspect == ""
 
 
 def test_card_is_pending_derived_as_field():
