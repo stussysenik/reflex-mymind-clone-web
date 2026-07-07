@@ -9,6 +9,8 @@ __pycache__/
 *.pyc
 .env
 .env.local
+# .env is committed AES-encrypted via git-crypt (see .gitattributes); un-ignore it
+!.env
 reflex.db
 assets/external/
 node_modules/
